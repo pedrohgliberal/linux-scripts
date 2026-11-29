@@ -722,8 +722,18 @@ battery_sensor() {
 # it's NVIDIA (0x10de). To be safe, it also skips the gpuN whose name
 # (gpu/gpuN/name, which only NVIDIA fills in) mentions NVIDIA; reading the
 # name doesn't wake the GPU.
+# Whether it's a hybrid comes from the PCI display controllers (class 0x03xx),
+# not from the DRM cards: when the NVIDIA driver fails to initialize (e.g. a
+# boot in the middle of a driver update, with the kernel module not rebuilt
+# yet) there's no DRM card for it, and the machine would look like it only has
+# the integrated GPU — then "gpu/all/usage" would be chosen and, on the next
+# boot with a working driver, it would include the NVIDIA again.
 gpu_sensor() {
   local d n vendor nvidia=0 other=0
+  for d in /sys/bus/pci/devices/*; do
+    [[ "$(cat "$d/class" 2>/dev/null)" == 0x03* ]] || continue
+    if [[ "$(cat "$d/vendor" 2>/dev/null)" == 0x10de ]]; then nvidia=1; else other=1; fi
+  done
   local -A vendors=()   # card number → PCI vendor
   for d in /sys/class/drm/card[0-9]*; do
     n="${d##*/card}"
@@ -731,7 +741,6 @@ gpu_sensor() {
     vendor="$(cat "$d/device/vendor" 2>/dev/null)"
     [[ -n "$vendor" ]] || continue
     vendors[$n]="$vendor"
-    if [[ "$vendor" == 0x10de ]]; then nvidia=1; else other=1; fi
   done
 
   if ! command -v kstatsviewer >/dev/null; then
