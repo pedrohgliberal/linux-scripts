@@ -212,49 +212,49 @@ KZONES_LAYOUTS=$(cat <<'JSON'
     },
     {
         "name": "Bigger Grid",
-        "padding": 17,
+        "padding": 5,
         "zones": [
             {
                 "x": 0,
                 "y": 0,
                 "height": 100,
-                "width": 1
+                "width": 0
             },
             {
-                "x": 1,
+                "x": 0,
                 "y": 0,
                 "height": 100,
-                "width": 98
+                "width": 100
             },
             {
-                "x": 99,
+                "x": 100,
                 "y": 0,
                 "height": 100,
-                "width": 1
+                "width": 0
             }
         ]
     },
     {
         "name": "Big Grid",
-        "padding": 25,
+        "padding": 15,
         "zones": [
             {
                 "x": 0,
                 "y": 0,
                 "height": 100,
-                "width": 2
+                "width": 0
             },
             {
-                "x": 2,
+                "x": 0,
                 "y": 0,
                 "height": 100,
-                "width": 96
+                "width": 100
             },
             {
-                "x": 98,
+                "x": 100,
                 "y": 0,
                 "height": 100,
-                "width": 2
+                "width": 0
             }
         ]
     },
