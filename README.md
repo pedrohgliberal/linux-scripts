@@ -10,6 +10,7 @@ A collection of shell scripts to set up and maintain Linux desktops (mostly Fedo
 | [`convert-to-md.sh`](convert-to-md.sh) | Converts all PDFs in the parent directory to Markdown | `markitdown` |
 | [`extensions-restore.sh`](extensions-restore.sh) | Restores GNOME Shell extension settings from backups | GNOME |
 | [`fix-cedilla.sh`](fix-cedilla.sh) | Makes `'` + `c` produce `ç` instead of `ć` | X11/Wayland |
+| [`fix-icons.sh`](fix-icons.sh) | Rebuilds the icon theme cache so Plasma shows the theme's icons instead of falling back to Breeze | KDE Plasma 6 |
 | [`fix-dim-after-resume.sh`](fix-dim-after-resume.sh) | Undoes the screen dimming that stays stuck after waking from sleep | KDE Plasma 6 |
 | [`install-vbox-ga.sh`](install-vbox-ga.sh) | Installs VirtualBox Guest Additions matching the host version | VirtualBox VM (dnf/yum/apt) |
 | [`monitor60mhz.sh`](monitor60mhz.sh) / [`monitor144mhz.sh`](monitor144mhz.sh) | Switches the monitors' refresh rate to 60 Hz / 144 Hz | KDE Plasma |
@@ -70,6 +71,19 @@ Based on [gnome-cedilla-fix](https://github.com/marcopaganini/gnome-cedilla-fix)
 ```
 
 Workaround for a Plasma 6 bug (seen on 6.8.3): after resume, the "dim automatically" multiplier stays applied (e.g. `dimming to 30%` in `kscreen-doctor -o`), so the screens stay dark even with brightness at 100%. `install` copies the script to `~/.local/bin/` and adds a systemd user service that listens for logind's `PrepareForSleep(false)` and runs `kscreen-doctor output.<name>.dimming.100` on every connected output (2, 5 and 10 s after waking up).
+
+### fix-icons.sh
+
+```sh
+./fix-icons.sh               # current KDE icon theme + its Light/Dark twin
+./fix-icons.sh THEME...      # named themes in ~/.local/share/icons
+./fix-icons.sh --all         # every theme in ~/.local/share/icons
+./fix-icons.sh --no-restart  # don't restart plasmashell
+```
+
+Fixes dock/panel icons that show Plasma's defaults even though the theme has them. Cause: the theme's `icon-theme.cache` doesn't list every icon, and Qt trusts the cache over the folders, so unlisted icons fall back to the inherited themes (Breeze). The script rebuilds the cache with `gtk-update-icon-cache -f`, clears `~/.cache/icon-cache.kcache` and restarts plasmashell. Run it again after adding or changing icons in a theme.
+
+It also links icon names the theme lacks to an existing icon of the same theme (the `ALIASES` list at the top, e.g. `brave-origin:brave-browser`).
 
 ### install-vbox-ga.sh
 
