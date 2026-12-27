@@ -283,37 +283,26 @@ KZONES_LAYOUTS=$(cat <<'JSON'
         ]
     },
     {
-        "name": "Konsole Grid",
+        "name": "Three columns",
+        "padding": 5,
         "zones": [
             {
                 "x": 0,
                 "y": 0,
-                "height": 7,
-                "width": 100
+                "height": 100,
+                "width": 33.33
             },
             {
-                "x": 0,
-                "y": 7,
-                "height": 86,
-                "width": 20
+                "x": 33.33,
+                "y": 0,
+                "height": 100,
+                "width": 33.34
             },
             {
-                "x": 0,
-                "y": 93,
-                "height": 7,
-                "width": 100
-            },
-            {
-                "x": 20,
-                "y": 7,
-                "height": 86,
-                "width": 60
-            },
-            {
-                "x": 80,
-                "y": 7,
-                "height": 86,
-                "width": 20
+                "x": 66.67,
+                "y": 0,
+                "height": 100,
+                "width": 33.33
             }
         ]
     },
